@@ -1,0 +1,148 @@
+/* ===============================
+   Global Styles
+================================== */
+* {
+  padding: 0;
+  box-sizing: border-box;
+  margin: 0 2%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f8f9fa;
+  color: #343a40;
+  line-height: 1.6;
+}
+
+/* ===============================
+   Accordion Container
+================================== */
+.accordion {
+  width: 90%;
+  max-width: 800px;
+  margin: 80px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* More natural than 3.5rem */
+  padding: 0 1rem; /* Adds space from page edges */
+}
+
+/* ===============================
+   Accordion Item
+================================== */
+.item {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 1rem;
+  align-items: center;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem; /*👈 adds clear space between boxes
+  /* margin: 2% -20%; */
+}
+
+.item:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   Number & Title
+================================== */
+.number {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #adb5bd;
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* Icon */
+.icon {
+  font-size: 1.5rem;
+  color: #495057;
+  transition: transform 0.3s ease;
+}
+
+/* ===============================
+   Content Box
+================================== */
+.content-box {
+  grid-column: 2 / -1;
+  margin-top: 1rem;
+  color: #495057;
+  line-height: 1.7;
+  display: none;
+}
+
+.content-box ul {
+  list-style-type: disc;
+  /* margin-left: 0.5rem;
+  margin-top: 0.5rem; */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* ===============================
+   Open State
+================================== */
+.open {
+  border-left: 5px solid #087f5b;
+  background-color: #f1fff9;
+  transition: all 0.3s ease;
+}
+
+.open .number,
+.open .title {
+  color: #087f5b;
+}
+
+.open .content-box {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+.open .icon {
+  transform: rotate(90deg);
+}
+
+/* ===============================
+   Animation
+================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   Responsive
+================================== */
+@media (max-width: 600px) {
+  .accordion {
+    width: 95%;
+  }
+
+  .item {
+    grid-template-columns: 1fr auto;
+    row-gap: 1.5rem;
+  }
+
+  .number {
+    display: none;
+  }
+}
